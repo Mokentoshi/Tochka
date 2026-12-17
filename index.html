@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef4ef">
+  <title>Точка — симулятор магазина</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview"><span class="brand-icon" aria-hidden="true">◈</span> Точка</a>
+      <nav aria-label="Разделы игры">
+        <a href="#overview">Обзор</a><a href="#inventory">Товары</a><a href="#ledger">Операции</a><a href="#automation">Автоматизация</a>
+      </nav>
+      <label class="store-picker"><span>Торговая точка</span><select id="store"></select></label>
+    </div>
+  </header>
+  <main id="main"></main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="action-form">
+      <div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-button" type="button" data-close aria-label="Закрыть">×</button></div>
+      <div id="form-fields"></div>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button secondary" data-close>Отмена</button><button type="submit" class="button primary" id="confirm-action"></button></div>
+    </form>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
