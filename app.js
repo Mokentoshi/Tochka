@@ -64,19 +64,18 @@ function metrics() {
   const summary = totals(state.operations.filter(op => op.store === activeStore));
   const amount = Object.values(store().stock).reduce((sum, stock) => sum + stock, 0);
   const cards = [
-    ['Касса', rub(store().cash), 'Доступно для закупок', '₽'],
-    ['Выручка', rub(summary.revenue), 'За всё время', '↗'],
-    ['Расходы', rub(summary.expenses), 'Поставки и расширение', '↘'],
-    ['Остаток', `${formatter.format(amount)} шт.`, 'По всем товарам', '▤'],
+    ['Касса', rub(store().cash), 'Доступно для закупок', '₽', 'cash'],
+    ['Выручка', rub(summary.revenue), 'За всё время', '↗', 'revenue'],
+    ['Расходы', rub(summary.expenses), 'Поставки и расширение', '↘', 'expense'],
+    ['Остаток', `${formatter.format(amount)} шт.`, 'По всем товарам', '▤', 'stock'],
   ];
-  return `<div class="metrics">${cards.map(([label, value, note, icon]) =>
-    `<article class="metric"><div><span>${label}</span><b aria-hidden="true">${icon}</b></div><strong>${value}</strong><small>${note}</small></article>`).join('')}</div>`;
+  return `<div class="metrics">${cards.map(([label, value, note, icon, variant]) =>
+    `<article class="metric metric-${variant}"><div><span>${label}</span><b aria-hidden="true">${icon}</b></div><strong>${value}</strong><small>${note}</small></article>`).join('')}</div>`;
 }
 
 function scene() {
   return `<div class="scene stage-${state.stage}" aria-hidden="true">
-    <div class="sun"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
-    <div class="hill hill-a"></div><div class="hill hill-b"></div><div class="ground"></div>
+    <div class="sun"></div><div class="skyline"></div><div class="ground"></div>
     <div class="tree tree-left"></div><div class="tree tree-right"></div>
     <div class="shop"><div class="roof"></div><div class="shop-sign">ТОЧКА</div><div class="awning"></div>
       <div class="shop-window"><i></i><i></i><i></i></div><div class="door"></div><div class="step"></div></div>
@@ -87,8 +86,8 @@ function scene() {
 function overview() {
   const next = nextStage(state);
   const bar = next ? Math.min(100, 100 * next.revenue / next.target) : 100;
-  const progress = `<div class="stage-track">${stages.map((s, index) =>
-    `<span class="${index <= state.stage ? 'reached' : ''}"><i>${index + 1}</i>${s.name}</span>`).join('')}</div>
+  const progress = `<ol class="stage-track">${stages.map((s, index) =>
+    `<li ${index === state.stage ? 'aria-current="step"' : ''} class="${index < state.stage ? 'reached' : ''}"><i aria-hidden="true">${index < state.stage ? '✓' : index + 1}</i><span>${s.name}</span></li>`).join('')}</ol>
     ${next ? `<div class="progress-label"><strong>Следующий этап · ${next.name}</strong><span>${rub(next.revenue)} / ${rub(next.target)}</span></div>
       <progress value="${bar}" max="100" aria-label="Прогресс по выручке"></progress>
       <p class="muted">Учитывается выручка всех точек. В кассе «У рынка» нужно ${rub(next.cost + next.funding)}${next.funding ? `, включая ${rub(next.funding)} для новой точки` : ' на переход'}.</p>
@@ -152,8 +151,8 @@ function ledgerRows() {
     <p class="ledger-note">Денежный результат = выручка − поставки − расширение. Касса на конец = касса на начало + результат + капитал + переводы − вывод.</p>
     ${table(['№', 'День', 'Тип', 'Товар', 'Запас', 'Изменение денег', 'Касса после'], rows, 'Подходящих операций нет.')}
     <div class="pager"><span>${found.length} операций · изменение кассы по найденным записям ${signed(filteredCash)}</span><div>
-    <button class="button secondary" data-page="-1" ${page === 1 ? 'disabled' : ''}>←</button><span>${page} / ${pages}</span>
-    <button class="button secondary" data-page="1" ${page === pages ? 'disabled' : ''}>→</button></div></div>`;
+    <button class="button secondary" data-page="-1" aria-label="Предыдущая страница" ${page === 1 ? 'disabled' : ''}>←</button><span>${page} / ${pages}</span>
+    <button class="button secondary" data-page="1" aria-label="Следующая страница" ${page === pages ? 'disabled' : ''}>→</button></div></div>`;
 }
 
 function ledger() {

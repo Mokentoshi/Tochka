@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title description">
+  <title id="title">Точка · От ларька до торговой сети</title>
+  <desc id="description">На тёмно-зелёной обложке изображён магазин с полосатым навесом.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#14261c"/>
+      <stop offset="1" stop-color="#2e4933"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#faf0cd"/>
+      <stop offset="1" stop-color="#e0cb91"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#c1eb8250"/>
+      <stop offset="1" stop-color="#c1eb8200"/>
+    </radialGradient>
+    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0V25" fill="none" stroke="#a8d58a" stroke-opacity=".14"/>
+    </pattern>
+    <pattern id="awning" width="39" height="32" patternUnits="userSpaceOnUse">
+      <rect width="39" height="32" fill="#faf0c8"/>
+      <rect width="20" height="32" fill="#6c985e"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="300" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="300" fill="url(#background)"/>
+    <ellipse cx="903" cy="148" rx="295" ry="206" fill="url(#glow)"/>
+    <path d="M680 0h520v300H680z" fill="url(#grid)"/>
+    <circle cx="954" cy="135" r="118" fill="none" stroke="#badd7d" stroke-opacity=".34"/>
+    <circle cx="954" cy="135" r="104" fill="none" stroke="#badd7d" stroke-opacity=".43"/>
+    <ellipse cx="908" cy="250" rx="211" ry="24" fill="#12241b" opacity=".48"/>
+    <g fill="#739966">
+      <path d="M730 210h8v32h-8zM1069 200h9v42h-9z" fill="#807d52"/>
+      <path d="M710 208c-12-47 46-60 49-11 0 28-43 38-49 11zm329-4c-9-49 54-66 61-15 5 31-52 45-61 15z"/>
+    </g>
+    <g stroke="#354936" stroke-width="2">
+      <path d="M785 99h226v140H785z" fill="url(#wall)"/>
+      <path d="m1011 99 35-22v140l-35 22z" fill="#a8986c"/>
+      <path d="M777 83h242v22H777z" fill="#9ab873"/>
+      <path d="m1019 83 36-22v22l-36 22z" fill="#65814d"/>
+      <rect x="803" y="115" width="189" height="32" rx="4" fill="#263d2e"/>
+      <path d="M805 167h110v58H805z" fill="#92af80" stroke-width="5"/>
+      <path d="M939 167h47v72h-47z" fill="#91ae7b" stroke-width="5"/>
+      <path d="m942 172 40 1-40 42z" fill="#c6d6a1" stroke="none"/>
+      <rect x="775" y="153" width="246" height="29" rx="9" fill="url(#awning)"/>
+    </g>
+    <path d="M823 220v-19h16v19z" fill="#f3cb68"/>
+    <path d="M852 220v-25h17v25z" fill="#d78765"/>
+    <path d="M881 220v-16h16v16z" fill="#f6e8bc"/>
+    <circle cx="977" cy="211" r="3" fill="#f4d885"/>
+    <text x="898" y="137" text-anchor="middle" fill="#eaffac" font-family="system-ui, sans-serif" font-size="17" font-weight="800" letter-spacing="3">ТОЧКА</text>
+    <g font-family="system-ui, sans-serif">
+      <text x="72" y="144" fill="#f6f9ee" font-size="103" font-weight="800" letter-spacing="-6">Точка</text>
+      <text x="77" y="198" fill="#d4fa83" font-size="30" font-weight="600">От ларька до торговой сети</text>
+    </g>
+  </g>
+</svg>
